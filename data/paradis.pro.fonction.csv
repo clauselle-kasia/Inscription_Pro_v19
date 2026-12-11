@@ -1,0 +1,26 @@
+id,name,sequence,group_name,needs_detail
+fonction_dirigeant,Dirigeant / propriétaire,10,Direction & propriétaires,0
+fonction_president,Président / directeur général,20,Direction & propriétaires,0
+fonction_dir_etablissement,Directeur d’établissement,30,Direction & propriétaires,0
+fonction_gerant,Gérant,40,Direction & propriétaires,0
+fonction_dir_achats,Directeur des achats,50,Achats & approvisionnements,0
+fonction_resp_achats,Responsable achats,60,Achats & approvisionnements,0
+fonction_resp_appro,Responsable approvisionnements / supply chain,70,Achats & approvisionnements,0
+fonction_acheteur,Acheteur(se),80,Achats & approvisionnements,0
+fonction_dir_fb,Directeur(trice) F&B (Food & Beverage),90,"F&B, cuisine & offre produits",0
+fonction_chef,Chef(fe) de cuisine / chef(fe) exécutif(ve),100,"F&B, cuisine & offre produits",0
+fonction_resp_restauration,Responsable restauration,110,"F&B, cuisine & offre produits",0
+fonction_resp_bar,Responsable bar / lounge,120,"F&B, cuisine & offre produits",0
+fonction_resp_room_service,Responsable room service / catering à bord,130,"F&B, cuisine & offre produits",0
+fonction_dir_commercial,Directeur(trice) commercial(e),140,"Marketing, commercial & développement",0
+fonction_resp_commercial,Responsable commercial(e) / business development,150,"Marketing, commercial & développement",0
+fonction_dir_marketing,Directeur(trice) marketing,160,"Marketing, commercial & développement",0
+fonction_resp_marketing,Responsable marketing / communication,170,"Marketing, commercial & développement",0
+fonction_resp_experience,Responsable expérience client / guest experience,180,"Marketing, commercial & développement",0
+fonction_daf,Directeur(trice) administratif(ve) et financier(ère) (DAF),190,Finance & administration,0
+fonction_resp_admin,Responsable administratif(ve),200,Finance & administration,0
+fonction_resp_compta,Responsable comptable / facturation,210,Finance & administration,0
+fonction_elu_cse,Élu(e) CSE / membre CSE,220,Achats pour CSE / corporate,0
+fonction_resp_cse,Responsable CSE / avantages salariés,230,Achats pour CSE / corporate,0
+fonction_cadeaux_affaires,Responsable cadeaux d’affaires / corporate gifting,240,Achats pour CSE / corporate,0
+fonction_autre,Autre fonction (à préciser),250,Autre,1

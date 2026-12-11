@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_paradis_competitor_manager,paradis.competitor manager,model_paradis_competitor,base.group_partner_manager,1,1,1,1
+access_paradis_pro_metier_manager,paradis.pro.metier manager,model_paradis_pro_metier,base.group_partner_manager,1,1,1,1
+access_paradis_pro_metier_user,paradis.pro.metier user,model_paradis_pro_metier,base.group_user,1,0,0,0
+access_paradis_pro_fonction_manager,paradis.pro.fonction manager,model_paradis_pro_fonction,base.group_partner_manager,1,1,1,1
+access_paradis_pro_fonction_user,paradis.pro.fonction user,model_paradis_pro_fonction,base.group_user,1,0,0,0

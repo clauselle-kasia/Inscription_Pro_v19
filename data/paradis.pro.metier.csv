@@ -1,0 +1,23 @@
+id,name,sequence,manual_validation
+metier_compagnie_aerienne,Compagnie aérienne,10,0
+metier_aviation_affaires,Aviation d’affaires / jets privés,20,0
+metier_croisieres,Croisières,30,0
+metier_yachts,Yachts,40,0
+metier_ferries,Ferries,50,0
+metier_duty_free,Duty free / Travel retail,60,0
+metier_hotellerie,Hôtellerie,70,0
+metier_restauration,Restauration,80,0
+metier_bistro,Bistro / Brasserie,90,0
+metier_bar,Bar,100,0
+metier_degustation,Lieu de dégustation,110,0
+metier_traiteur,Traiteur,120,0
+metier_evenementiel,Événementiel,130,0
+metier_epicerie_fine,Épicerie fine,140,0
+metier_boulangerie,Boulangerie-pâtisserie,150,0
+metier_glacier,Glacier,160,0
+metier_chocolaterie,Chocolaterie,170,0
+metier_caviste,Caviste,180,0
+metier_distributeur,Distributeur,190,0
+metier_grossiste,Grossiste,200,0
+metier_comite_entreprise,Comité d’entreprise,210,1
+metier_autre,Autre activité professionnelle,220,1

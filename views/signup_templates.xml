@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Champs du formulaire d'inscription -->
+    <template id="signup_form" inherit_id="auth_signup.signup" name="Paradis - champs d’inscription">
+
+        <!-- Le champ « nom » d'origine n'est conservé que pour les invitations -->
+        <xpath expr="//div[hasclass('field-name')]" position="attributes">
+            <attribute name="t-if">token</attribute>
+        </xpath>
+
+        <!-- Type de client, civilité, prénom, nom (avant l'e-mail) -->
+        <xpath expr="//div[hasclass('field-login')]" position="before">
+            <t t-if="not token">
+                <div class="mb-3 field-customer_type">
+                    <label for="customer_type">Type de client</label>
+                    <select name="customer_type" id="customer_type" class="form-select form-select-sm" required="required">
+                        <option value="">-- Choisir --</option>
+                        <option value="b2c" t-att-selected="'selected' if customer_type == 'b2c' else None">Particulier</option>
+                        <option value="b2b" t-att-selected="'selected' if customer_type == 'b2b' else None">Professionnel</option>
+                    </select>
+                </div>
+                <div class="mb-3 field-civilite">
+                    <label for="civilite">Civilité</label>
+                    <select name="civilite" id="civilite" class="form-select form-select-sm" required="required">
+                        <option value="">-- Choisir --</option>
+                        <option value="mr" t-att-selected="'selected' if civilite == 'mr' else None">Mr</option>
+                        <option value="mme" t-att-selected="'selected' if civilite == 'mme' else None">Mme</option>
+                    </select>
+                </div>
+                <div class="mb-3 field-nom">
+                    <label for="nom">Nom</label>
+                    <input type="text" name="nom" id="nom" t-att-value="nom" class="form-control form-control-sm" required="required"/>
+                </div>
+                <div class="mb-3 field-prenom">
+                    <label for="prenom">Prénom</label>
+                    <input type="text" name="prenom" id="prenom" t-att-value="prenom" class="form-control form-control-sm" required="required"/>
+                </div>
+            </t>
+        </xpath>
+
+        <!-- Confirmation de l'e-mail -->
+        <xpath expr="//div[hasclass('field-login')]" position="after">
+            <t t-if="not token">
+                <div class="mb-3 field-confirm_login">
+                    <label for="confirm_login">Confirmez votre adresse e-mail</label>
+                    <input type="email" name="confirm_login" id="confirm_login" t-att-value="confirm_login"
+                           class="form-control form-control-sm" autocapitalize="off" required="required"/>
+                </div>
+            </t>
+        </xpath>
+
+        <!-- Bloc professionnel (après les mots de passe) -->
+        <xpath expr="//t[@t-call='auth_signup.fields']" position="after">
+            <t t-if="not token">
+                <div id="pro_fields" t-attf-class="#{'' if customer_type == 'b2b' else 'd-none'}">
+                    <div class="mb-3 field-pro_siret">
+                        <label for="pro_siret">Numéro de SIRET / enregistrement entreprise (14 chiffres sans espace)</label>
+                        <input type="text" name="pro_siret" id="pro_siret" t-att-value="pro_siret"
+                               class="form-control form-control-sm" inputmode="numeric"
+                               pattern="[0-9]{14}" maxlength="14" data-pro-required="1"/>
+                    </div>
+                    <div class="mb-3 field-pro_phone">
+                        <label for="pro_phone">Numéro de téléphone</label>
+                        <input type="tel" name="pro_phone" id="pro_phone" t-att-value="pro_phone"
+                               class="form-control form-control-sm" data-pro-required="1"/>
+                    </div>
+                    <div class="mb-3 field-pro_metier">
+                        <label for="pro_metier">Votre métier</label>
+                        <select name="pro_metier" id="pro_metier" class="form-select form-select-sm" data-pro-required="1">
+                            <option value="">-- Sélectionner votre métier --</option>
+                            <t t-foreach="pro_metiers" t-as="metier">
+                                <option t-att-value="metier.id"
+                                        t-att-selected="'selected' if pro_metier == str(metier.id) else None">
+                                    <t t-out="metier.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="mb-3 field-pro_fonction">
+                        <label for="pro_fonction">Votre fonction</label>
+                        <select name="pro_fonction" id="pro_fonction" class="form-select form-select-sm" data-pro-required="1">
+                            <option value="">-- Sélectionner votre fonction --</option>
+                            <t t-foreach="pro_fonction_groups" t-as="group">
+                                <optgroup t-att-label="group[0]">
+                                    <t t-foreach="group[1]" t-as="fonction">
+                                        <option t-att-value="fonction.id"
+                                                t-att-data-detail="'1' if fonction.needs_detail else None"
+                                                t-att-selected="'selected' if pro_fonction == str(fonction.id) else None">
+                                            <t t-out="fonction.name"/>
+                                        </option>
+                                    </t>
+                                </optgroup>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="mb-3 field-pro_fonction_detail d-none" id="pro_fonction_detail_wrap">
+                        <label for="pro_fonction_detail">Précisez votre fonction</label>
+                        <input type="text" name="pro_fonction_detail" id="pro_fonction_detail"
+                               t-att-value="pro_fonction_detail" class="form-control form-control-sm"/>
+                    </div>
+                    <div class="mb-3 field-pro_enseigne">
+                        <label for="pro_enseigne">Nom de l’enseigne</label>
+                        <input type="text" name="pro_enseigne" id="pro_enseigne" t-att-value="pro_enseigne"
+                               class="form-control form-control-sm" data-pro-required="1"/>
+                    </div>
+                    <div class="mb-3 field-pro_website">
+                        <label for="pro_website">Site internet</label>
+                        <input type="text" name="pro_website" id="pro_website" t-att-value="pro_website"
+                               class="form-control form-control-sm" placeholder="https://"/>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Page « Demande en cours de validation » -->
+    <template id="signup_pending_page" name="Paradis - demande en cours de validation">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure" id="oe_structure_signup_pending_top"/>
+                <div class="container py-5 text-center">
+                    <p class="text-success fs-5 mb-4">✔️ Votre demande a bien été enregistrée.</p>
+                    <h1 class="mb-4">Demande en cours de validation</h1>
+                    <p>Merci pour votre inscription.</p>
+                    <p>Votre demande d’accès à notre espace professionnel est actuellement en cours de validation par notre équipe.</p>
+                    <p>Nous reviendrons vers vous dans un délai de moins de 24 heures afin de vous confirmer la validation de votre accès.</p>
+                    <p>Nous vous remercions pour votre confiance.</p>
+                    <p>Notre maison a à cœur de créer des collaborations d’exception, et nous serons ravis de vous ouvrir prochainement les portes de notre univers.</p>
+                    <a href="/" class="btn btn-primary mt-3">Découvrir notre univers</a>
+                </div>
+                <div class="oe_structure" id="oe_structure_signup_pending_bottom"/>
+            </div>
+        </t>
+    </template>
+
+</odoo>

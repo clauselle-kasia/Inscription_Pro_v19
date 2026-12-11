@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Contact : onglet Espace professionnel + boutons de validation -->
+    <record id="view_partner_form_paradis_pro" model="ir.ui.view">
+        <field name="name">res.partner.form.paradis.pro</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_pro_approve" type="object" string="Valider l’accès pro"
+                            class="btn-primary" groups="base.group_partner_manager"
+                            invisible="pro_status not in ('pending', 'competitor', 'refused')"/>
+                    <button name="action_pro_refuse" type="object" string="Refuser l’accès"
+                            groups="base.group_partner_manager"
+                            invisible="pro_status not in ('pending', 'competitor')"/>
+                </header>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Espace professionnel" name="paradis_pro">
+                    <group>
+                        <group>
+                            <field name="civilite"/>
+                            <field name="customer_type"/>
+                            <field name="pro_status" invisible="customer_type != 'b2b'"/>
+                            <field name="pro_competitor_id" invisible="not pro_competitor_id"/>
+                        </group>
+                        <group invisible="customer_type != 'b2b'">
+                            <field name="pro_siret"/>
+                            <field name="pro_enseigne"/>
+                            <field name="pro_metier_id"/>
+                            <field name="pro_fonction_id"/>
+                            <field name="pro_fonction_detail"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Contacts : filtres -->
+    <record id="view_partner_search_paradis_pro" model="ir.ui.view">
+        <field name="name">res.partner.search.paradis.pro</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter string="Accès pro à valider" name="paradis_pro_pending"
+                        domain="[('pro_status', 'in', ('pending', 'competitor'))]"/>
+                <filter string="Professionnels" name="paradis_b2b"
+                        domain="[('customer_type', '=', 'b2b')]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Concurrents -->
+    <record id="view_paradis_competitor_list" model="ir.ui.view">
+        <field name="name">paradis.competitor.list</field>
+        <field name="model">paradis.competitor</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="website"/>
+                <field name="siret"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_paradis_competitor_form" model="ir.ui.view">
+        <field name="name">paradis.competitor.form</field>
+        <field name="model">paradis.competitor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="website"/>
+                        <field name="siret"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_paradis_competitor" model="ir.actions.act_window">
+        <field name="name">Concurrents</field>
+        <field name="res_model">paradis.competitor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Métiers -->
+    <record id="view_paradis_pro_metier_list" model="ir.ui.view">
+        <field name="name">paradis.pro.metier.list</field>
+        <field name="model">paradis.pro.metier</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="manual_validation"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_paradis_pro_metier" model="ir.actions.act_window">
+        <field name="name">Métiers (inscription pro)</field>
+        <field name="res_model">paradis.pro.metier</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Fonctions -->
+    <record id="view_paradis_pro_fonction_list" model="ir.ui.view">
+        <field name="name">paradis.pro.fonction.list</field>
+        <field name="model">paradis.pro.fonction</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="group_name"/>
+                <field name="needs_detail"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_paradis_pro_fonction" model="ir.actions.act_window">
+        <field name="name">Fonctions (inscription pro)</field>
+        <field name="res_model">paradis.pro.fonction</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Accès pro à valider -->
+    <record id="action_paradis_pro_pending" model="ir.actions.act_window">
+        <field name="name">Accès pro à valider</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('pro_status', 'in', ('pending', 'competitor'))]</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_paradis_pro_pending" name="Accès pro à valider"
+              parent="contacts.menu_contacts" action="action_paradis_pro_pending" sequence="5"/>
+    <menuitem id="menu_paradis_competitor" name="Concurrents"
+              parent="contacts.res_partner_menu_config" action="action_paradis_competitor" sequence="40"/>
+    <menuitem id="menu_paradis_pro_metier" name="Métiers (inscription pro)"
+              parent="contacts.res_partner_menu_config" action="action_paradis_pro_metier" sequence="41"/>
+    <menuitem id="menu_paradis_pro_fonction" name="Fonctions (inscription pro)"
+              parent="contacts.res_partner_menu_config" action="action_paradis_pro_fonction" sequence="42"/>
+
+</odoo>
